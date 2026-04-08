@@ -1,0 +1,8 @@
+spec_version: 1
+name: multi-agent-strategy-openenv
+version: "0.1.0"
+description: "Strategic multi-agent environment with incomplete information and evolving rules"
+type: space
+runtime: fastapi
+app: server.app:app
+port: 8000

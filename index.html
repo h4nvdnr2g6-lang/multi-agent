@@ -1,0 +1,148 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conclave Control - Multi-Agent Strategy Playground</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/playground/assets/styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow bg-glow-a"></div>
+    <div class="bg-glow bg-glow-b"></div>
+
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Interactive Frontend</p>
+        <h1>Conclave Control</h1>
+        <p class="subtitle">
+          Drive the learner agent in a strategic multi-agent arena with shifting rules,
+          noisy intelligence, and hidden rival behavior.
+        </p>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric-box">
+          <span>Session</span>
+          <strong id="session-id">Not started</strong>
+        </div>
+        <div class="metric-box">
+          <span>Status</span>
+          <strong id="status-pill" class="pill neutral">Idle</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel controls">
+        <h2>Episode Setup</h2>
+        <label>
+          Task
+          <select id="task-select"></select>
+        </label>
+        <label>
+          Seed (optional)
+          <input id="seed-input" type="number" placeholder="e.g. 42" />
+        </label>
+        <button id="reset-btn" class="btn primary">Start New Episode</button>
+
+        <div class="task-card" id="task-card">
+          <h3 id="task-title">Task objective will appear here</h3>
+          <p id="task-objective"></p>
+          <div class="tags">
+            <span id="task-difficulty" class="tag">difficulty</span>
+            <span id="task-profile" class="tag">opponent</span>
+            <span id="task-fog" class="tag">fog</span>
+          </div>
+        </div>
+
+        <h2>Action Console</h2>
+        <label>
+          Manual Action
+          <select id="action-select"></select>
+        </label>
+        <label>
+          Action Value (optional)
+          <textarea id="action-value" rows="3" placeholder="Optional payload"></textarea>
+        </label>
+
+        <div class="button-grid">
+          <button data-action="harvest" class="btn mini">Harvest</button>
+          <button data-action="attack" class="btn mini">Attack</button>
+          <button data-action="fortify" class="btn mini">Fortify</button>
+          <button data-action="scout" class="btn mini">Scout</button>
+          <button data-action="adapt" class="btn mini">Adapt</button>
+          <button data-action="bluff" class="btn mini">Bluff</button>
+          <button data-action="noop" class="btn mini">Noop</button>
+        </div>
+
+        <div class="actions-row">
+          <button id="step-btn" class="btn primary">Submit Manual Step</button>
+          <button id="auto-btn" class="btn secondary">Auto Step</button>
+        </div>
+
+        <button id="close-btn" class="btn ghost">Close Session</button>
+      </section>
+
+      <section class="panel board">
+        <div class="board-head">
+          <h2>Live Match Telemetry</h2>
+          <div class="pill-wrap">
+            <span id="rule-pill" class="pill">Rule: -</span>
+            <span id="hint-pill" class="pill">Hint: -</span>
+            <span id="turn-pill" class="pill">Turn: 0 / 0</span>
+          </div>
+        </div>
+
+        <div class="telemetry-grid">
+          <article class="stat-card">
+            <h3>Your Position</h3>
+            <div class="bar-row"><span>Resources</span><div class="bar"><i id="own-res-bar"></i></div><b id="own-res">0</b></div>
+            <div class="bar-row"><span>Defense</span><div class="bar"><i id="own-def-bar"></i></div><b id="own-def">0</b></div>
+            <div class="bar-row"><span>Intel</span><div class="bar"><i id="own-intel-bar"></i></div><b id="own-intel">0</b></div>
+          </article>
+
+          <article class="stat-card">
+            <h3>Visible Opponent</h3>
+            <div class="bar-row"><span>Resources</span><div class="bar"><i id="opp-res-bar"></i></div><b id="opp-res">0</b></div>
+            <div class="bar-row"><span>Defense</span><div class="bar"><i id="opp-def-bar"></i></div><b id="opp-def">0</b></div>
+            <div class="bar-row"><span>Last Action</span><p id="opp-last">-</p></div>
+          </article>
+
+          <article class="stat-card">
+            <h3>Episode Quality</h3>
+            <p class="score-line">Instant reward: <b id="reward-now">0.0000</b></p>
+            <p class="score-line">Final score: <b id="score-now">0.0000</b></p>
+            <p class="score-line">Strategic margin: <b id="margin-now">0.0000</b></p>
+            <p class="score-line">Suggested next: <b id="suggested-now">-</b></p>
+          </article>
+        </div>
+
+        <div class="log-grid">
+          <article class="log-card">
+            <h3>Public Event Feed</h3>
+            <p id="public-event" class="mono">No events yet.</p>
+            <p class="mini-label">Recent rule history</p>
+            <div id="rule-history" class="chips"></div>
+          </article>
+
+          <article class="log-card">
+            <h3>Step History</h3>
+            <ul id="turn-history" class="timeline"></ul>
+          </article>
+
+          <article class="log-card">
+            <h3>Grader Breakdown</h3>
+            <div id="breakdown-bars" class="breakdown"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="/playground/assets/app.js"></script>
+  </body>
+</html>

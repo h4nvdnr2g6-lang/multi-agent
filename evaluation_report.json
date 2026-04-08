@@ -1,0 +1,31 @@
+{
+  "policy_path": "artifacts\\q_policy.json",
+  "episodes_per_task": 25,
+  "average_score": 0.6856,
+  "tasks": [
+    {
+      "task_id": "easy_frontier_probe",
+      "episodes": 25,
+      "avg_score": 0.7961,
+      "std_score": 0.1032,
+      "avg_margin": 14.14,
+      "avg_turns": 12.0
+    },
+    {
+      "task_id": "medium_alliance_shuffle",
+      "episodes": 25,
+      "avg_score": 0.5839,
+      "std_score": 0.1494,
+      "avg_margin": -1.228,
+      "avg_turns": 14.0
+    },
+    {
+      "task_id": "hard_chaos_conclave",
+      "episodes": 25,
+      "avg_score": 0.6769,
+      "std_score": 0.1912,
+      "avg_margin": 8.184,
+      "avg_turns": 16.0
+    }
+  ]
+}

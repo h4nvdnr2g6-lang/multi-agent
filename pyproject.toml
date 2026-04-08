@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-agent-strategy-openenv"
+version = "0.1.0"
+description = "OpenEnv strategic multi-agent benchmark with incomplete information and evolving rules"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Hackathon Team" }]
+dependencies = [
+  "openenv-core>=0.2.0",
+  "openai>=1.35.0",
+  "pydantic>=2.7.0",
+  "uvicorn>=0.30.0",
+  "numpy>=1.26.0",
+]
+
+[project.scripts]
+server = "server.app:main"
+
+[tool.setuptools.packages.find]
+include = ["strategy_env*", "server*"]
